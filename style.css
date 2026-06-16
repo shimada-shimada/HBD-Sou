@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #ffe1ec, #fff3c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 共通画面 */
+.screen {
+  width: 100%;
+  max-width: 390px;
+  min-height: 520px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* パスワード画面 */
+.password-screen h1 {
+  font-size: 34px;
+  color: #ff6f91;
+  margin: 0 0 16px;
+}
+
+.password-screen p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 0 20px;
+}
+
+.password-screen input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ffd1dc;
+  border-radius: 999px;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.password-screen input:focus {
+  outline: none;
+  border-color: #ff8fab;
+}
+
+.password-screen button,
+#openButton {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: #ff8fab;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(255, 143, 171, 0.45);
+}
+
+.password-screen button:active,
+#openButton:active {
+  transform: scale(0.98);
+}
+
+/* パスワードを間違えたとき */
+.wrong-screen {
+  background: linear-gradient(135deg, #ffe1ec, #fff3c4);
+  box-shadow: none;
+}
+
+.wrong-screen h1 {
+  font-size: 58px;
+  line-height: 1.05;
+  color: #ff6f91;
+  margin: 0;
+}
+
+/* カウントダウン */
+.count-screen {
+  background: linear-gradient(135deg, #ffafcc, #fff3c4);
+}
+
+#countNumber {
+  font-size: 96px;
+  font-weight: bold;
+  color: white;
+  margin: 0;
+  animation: pop 0.5s ease;
+}
+
+/* プレゼント箱 */
+.gift-screen p {
+  font-size: 17px;
+  color: #555;
+  margin-top: 18px;
+}
+
+.gift-box {
+  width: 190px;
+  max-width: 75%;
+  cursor: pointer;
+  animation: bounce 1.2s infinite;
+}
+
+.gift-box:active {
+  transform: scale(0.94);
+}
+
+/* メインカード */
+.card {
+  width: 100%;
+  max-width: 390px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+.label {
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  color: #cc6b8e;
+  margin: 0 0 12px;
+}
+
+.card h1 {
+  font-size: 42px;
+  line-height: 1.05;
+  color: #ff6f91;
+  margin: 0 0 20px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 16px;
+  color: #333;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #444;
+  margin: 0 0 28px;
+}
+
+/* 小さい星ボタン */
+.star-button {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  border: none;
+  background: transparent;
+  color: #ffc857;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 360px;
+  background: white;
+  border-radius: 24px;
+  padding: 32px 22px 28px;
+  text-align: center;
+  position: relative;
+  animation: pop 0.25s ease;
+}
+
+.modal-content h2 {
+  margin: 0 0 16px;
+  color: #ff6f91;
+}
+
+.modal-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #444;
+  margin: 0;
+}
+
+.secret-content {
+  background: #fff9db;
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
+}
+
+/* 紙吹雪 */
+.confetti {
+  position: fixed;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  z-index: 20;
+  animation: fall linear forwards;
+}
+
+/* アニメーション */
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}

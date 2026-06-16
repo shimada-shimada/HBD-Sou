@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birth Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- パスワード画面 -->
+  <section id="passwordScreen" class="screen password-screen">
+    <h1>Password</h1>
+    <p>パスワードを入力してください</p>
+    <p class="hint">（ヒント：そうの生年月日）</p>
+
+    <input id="passwordInput" type="password" placeholder="password">
+    <button id="passwordButton">開く</button>
+  </section>
+
+  <!-- パスワードを間違えたときの画面 -->
+  <section id="wrongScreen" class="screen wrong-screen hidden">
+    <h1>Happy<br>
+        Birth Day</h1>
+    <h2>だけど<br>
+        パスワード違うよ；；</h2>
+  </section>
+
+  <!-- カウントダウン画面 -->
+  <section id="countScreen" class="screen count-screen hidden">
+    <p id="countNumber">3</p>
+  </section>
+
+  <!-- プレゼント箱画面 -->
+  <section id="giftScreen" class="screen gift-screen hidden">
+    <img id="giftBox" class="gift-box" src="images/gift.png" alt="プレゼント箱">
+    <p>プレゼントをタップしてね</p>
+  </section>
+
+  <!-- メイン画面 -->
+  <main id="mainCard" class="card hidden">
+    <p class="label">For You</p>
+
+    <h1>Happy<br>Birth Day</h1>
+
+    <p class="name">そう へ</p>
+
+    <p class="message">
+      誕生日おめでとう！<br>
+      素敵な一年になりますように。
+    </p>
+
+    <button id="openButton">メッセージを開く</button>
+
+    <button id="starButton" class="star-button">★</button>
+  </main>
+
+  <!-- 追加メッセージ -->
+  <div id="messageModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeMessageButton" class="close-button">×</button>
+
+      <h2>Message</h2>
+
+      <p>
+        いつもありがとう。<br>
+        これからもたくさん<br>
+        思い出を作れたらうれしいです。<br>
+        最高の一年になりますように！
+      </p>
+    </div>
+  </div>
+
+  <!-- 星を押したときの隠しメッセージ -->
+  <div id="secretModal" class="modal hidden">
+    <div class="modal-content secret-content">
+      <button id="closeSecretButton" class="close-button">×</button>
+
+      <h2>Secret</h2>
+
+      <p>
+        隠しメッセージ<br>
+        誕プレにふさわしいような<br>
+        ちゃんとしたwebサイトが良いと思って<br>
+        チャットさんに作ってもらってしまった。<br>
+        自作できるように力をつけとく。<br>
+        次の機会を期待しといて！<br>
+      </p>
+    </div>
+  </div>
+
+  <!-- 紙吹雪を出す場所 -->
+  <div id="confettiArea"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
